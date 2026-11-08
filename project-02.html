@@ -27,10 +27,9 @@
       <div class="paper">
         <ul>
           <li><a href="#heading" style="--c:var(--green)">Heading</a></li>
-          <li><a href="#information" style="--c:var(--brown)">Information</a></li>
-          <li><a href="#photos" style="--c:var(--orange)">Photos</a></li>
-          <li><a href="#software" style="--c:var(--purple)">Software</a></li>
-          <li><a href="#hardware" style="--c:var(--red)">Hardware</a></li>
+          <li><a href="#why" style="--c:var(--purple)">Why I tinker</a></li>
+          <li><a href="#skills" style="--c:var(--orange)">Skills learned</a></li>
+          <li><a href="#pictures" style="--c:var(--purple)">Pictures</a></li>
           <li><a href="#github" style="--c:var(--blue)">GitHub</a></li>
           <li class="blank" aria-hidden="true"></li>
         </ul>
@@ -56,54 +55,81 @@
   <span class="eq" style="left:46%; top:-34px" aria-hidden="true">F = ma</span>
   <p class="label">PRJ-02 / Technical project</p>
   <h1 style="--size:clamp(34px,4.6vw,60px)">3D printing</h1>
-  <p class="tagline">Tinkered and upgraded 3D printer "flying bear ghost 4S"</p>
-</section>
-
-<section id="information">
-  <p class="label"><b>01</b> Information</p>
-  <div class="card">
-    <dl class="rows">
-      <div><dt>Role</dt><dd>Owner, builder</dd></div>
-      <div><dt>Date</dt><dd>2020-2026</dd></div>
-      <div><dt>Tools</dt><dd>CAD, 3D printing, soldering, electronics</dd></div>
-      <div><dt>Goal</dt><dd>Improve printing quality, speed.</dd></div>
-      <div><dt>Specs</dt><dd>klipper · 210x200x200mm · cartesian kinematics · auto-leveling</dd></div>
-    </dl>
+  <p>I started with a stock Flying Bear Ghost 4S and gradually tinkered it through experiments, failures, and upgrades.</p>
+  <div class="card timeline">
+    <div class="timeline-item">
+      <span class="timeline-date">2020</span>
+      <div><strong>Started with a stock printer</strong><span>Learned the machine by using it, started learning CAD.</span></div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-date">2021</span>
+      <div><strong>Printing & growth in interest</strong><span>Started making and printing basic projects. Learned soldering and arduino.</span></div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-date">2023</span>
+      <div><strong>Marlin</strong><span>Changed stock firmware to Marlin, added web-interface. Printed better cooling fan duct.</span></div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-date">2024</span>
+      <div><strong>Hardware improvements</strong><span>Replaced the noisy stepper motor drivers with TMC2209, made dual (4010 fan) cooling printhead.</span></div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-date">2025</span>
+      <div><strong>Moved to Klipper</strong><span>Installed Linux on old laptopand created a custom configuration for klipper.</span></div>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-date">2025-26</span>
+      <div><strong>Kept experimenting</strong><span>Added a Bowden-style print head, and BLTouch for auto bed leveling.</span></div>
+    </div>
   </div>
 </section>
 
-<section id="photos">
+<section id="why">
+  <p class="label"><b>01</b> Why I tinker</p>
+  <div class="card">
+    <p>I always was interested in how things work and 3D printing allows me to explore that interest hands-on.</p>
+    <ul>
+      <li>I enjoy understanding how machines work by modifying real hardware.</li>
+      <li>Every failure gives me new things to learn from.</li>
+      <li>Small upgrades make the printer more capable, and fast.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills">
   <span class="eq" style="right:0; top:-6px" aria-hidden="true">Σmr = R</span>
-  <p class="label"><b>02</b> Photos</p>
-  <div class="grid" style="--columns:2">
-    <div class="thumb">PHOTO 1
-      <img src="assets/project-02/photo1.jpg" alt="Photo 1" loading="lazy">
-    </div>
-    <div class="thumb">PHOTO 2
-      <img src="assets/project-02/wires.webp" alt="Photo 2" loading="lazy">
-    </div>
-    <div class="thumb">PHOTO 3
-      <img src="assets/project-02/blowed-pcb-trace.webp" alt="Photo 3" loading="lazy">
-    </div>
-    <div class="thumb">CAD VIEW
-      <img src="assets/project-02/drivers.webp" alt="CAD view" loading="lazy">
-    </div>
+  <p class="label"><b>02</b> Skills learned</p>
+  <div class="callout" style="--c:var(--purple)">
+    <ul>
+      <li><strong>CAD and 3D design</strong> — designed custom parts and cooling improvements.</li>
+      <li><strong>Electronics and soldering</strong> — repaired wiring, control boards, and motors driver connections.</li>
+      <li><strong>Firmware and Linux</strong> — configured Marlin and Klipper, including a custom printer setup.</li>
+      <li><strong>Mechanical troubleshooting</strong> — identified problems and tested practical hardware upgrades.</li>
+      <li><strong>Calibration and iteration</strong> — learned from failed prints and refined the machine through repeated testing.</li>
+    </ul>
   </div>
 </section>
 
-<section id="software">
-  <p class="label"><b>03</b> Software</p>
-  <div class="card">
-    <p>Installed Linux on old laptop and Changed firmware of 3d printer into klipper and made my own configuration file</p>
+<section id="pictures">
+  <p class="label"><b>03</b> Pictures</p>
+  <div class="row">
+    <figure class="figure">
+      <img src="assets/project-02/wires.webp" alt="Printer wiring connected to the Klipper control setup" loading="lazy">
+      <figcaption>Wiring behind the Klipper-controlled printer</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="assets/project-02/klipper-config.webp" alt="Klipper configuration file for the printer" loading="lazy">
+      <figcaption>Klipper configuration file</figcaption>
   </div>
-</section>
-
-<section id="hardware">
-  <p class="label"><b>04</b> Hardware</p>
-  <div class="card">
-    <p>Printed and installed new "Bowden" type printing head with double 4010 fan cooling and bltouch.</p>
-    <p>Changed old/noisy stepper motor drives into new tmc2209 drivers.</p>
-  </div>
+  <div class="row">
+    <figure class="figure">
+      <img src="assets/project-02/drivers.webp" alt="TMC2209 stepper motor drivers installed in the printer" loading="lazy">
+      <figcaption>Upgraded TMC2209 stepper motor drivers</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="assets/project-02/blowed-pcb-trace.webp" alt="Damaged trace on the printer control board" loading="lazy">
+      <figcaption>A hardware failure during the upgrade process</figcaption>
+    </figure>
 </section>
 
 <section id="github">

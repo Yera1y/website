@@ -334,6 +334,38 @@ section > p,
 .intro { margin-bottom: 8px; }
 .note  { font-size: 12px; color: var(--muted); }
 
+.timeline { margin-top: 22px; padding: 18px 22px 10px 28px; }
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 18px;
+  padding: 0 0 20px 20px;
+  border-left: 2px solid var(--green);
+}
+.timeline-item:last-child { padding-bottom: 4px; border-left-color: transparent; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  background: var(--green);
+  box-shadow: var(--bevel);
+}
+.timeline-date {
+  font: 22px/1 var(--pixel);
+  color: var(--green);
+}
+.timeline-item strong {
+  display: block;
+  margin-bottom: 4px;
+  font: 24px/1.1 var(--pixel);
+  color: var(--ink);
+}
+.timeline-item span:not(.timeline-date) { display: block; font-size: 13px; color: var(--muted); }
+
 .code {
   font: 500 12px/1 var(--mono);
   letter-spacing: .16em;
@@ -619,9 +651,30 @@ section > .figure { margin: 22px 0 28px; }
   shape-rendering: crispEdges;
   filter: drop-shadow(2px 2px 0 rgba(0,0,0,.5));
 }
+#github .repo[href*="/blob/"] .repo-icon {
+  display: grid;
+  place-items: center;
+}
+#github .repo[href*="/blob/"] .repo-icon svg {
+  display: none;
+}
+#github .repo[href*="/blob/"] .repo-icon::before {
+  content: '';
+  display: block;
+  width: 38px;
+  height: 48px;
+  border: 3px solid currentColor;
+  background:
+    linear-gradient(currentColor, currentColor) 7px 17px / 18px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) 7px 26px / 24px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) 7px 35px / 18px 3px no-repeat;
+  clip-path: polygon(0 0, 68% 0, 100% 25%, 100% 100%, 0 100%);
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,.5));
+}
 .repo-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .repo strong { font-size: 35px; overflow-wrap: anywhere; }
 .repo .desc { font-size: 14px; }
+#github .repo + .repo { margin-top: 24px; }
 
 .handle {
   position: absolute;
@@ -708,6 +761,9 @@ section > .figure { margin: 22px 0 28px; }
   .row { flex-direction: column; align-items: stretch; }
   .row > .figure { flex: none; }
 
+  .timeline { padding-left: 20px; padding-right: 16px; }
+  .timeline-item { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+  .timeline-item strong { font-size: 22px; }
   .repo { grid-template-columns: 1fr; gap: 14px; }
   .repo-icon { height: 64px; }
   .repo .open { margin-left: 0; }
