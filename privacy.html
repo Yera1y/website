@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — JustCreate</title>
+  <meta name="description" content="Privacy policy for the JustCreate personal Google Calendar and Tasks integration.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Page-local layout; colors and fonts come from style.css variables. */
+    .pp-wrap { max-width: 760px; margin: 48px auto 64px; padding: 0 20px; }
+    .pp-paper {
+      background: var(--paper);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 34px 38px 26px;
+      clip-path: var(--pix, none);
+    }
+    .pp-kicker {
+      font-family: var(--pixel);
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .pp-paper h1 {
+      font-family: var(--pixel);
+      font-weight: 400;
+      font-size: 34px;
+      line-height: 1.1;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+    .pp-meta { color: var(--muted); font-size: 13px; margin: 0 0 26px; }
+    .pp-paper h2 {
+      font-family: var(--pixel);
+      font-weight: 400;
+      font-size: 20px;
+      letter-spacing: .04em;
+      margin: 26px 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(70,62,45,.35);
+    }
+    .pp-paper p, .pp-paper li { font-size: 14px; line-height: 1.7; }
+    .pp-paper ul { padding-left: 20px; margin: 0 0 14px; }
+    .pp-paper li { margin: 0 0 6px; }
+    .pp-note {
+      border-left: 4px solid var(--green);
+      background: rgba(29,107,70,.07);
+      padding: 12px 14px;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .pp-paper a { color: var(--blue); text-decoration: underline; }
+    .pp-foot {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 2px solid rgba(70,62,45,.25);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    @media (max-width: 620px) {
+      .pp-wrap { margin: 24px auto 40px; }
+      .pp-paper { padding: 24px 20px 18px; }
+      .pp-paper h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+<div class="pp-wrap">
+  <article class="pp-paper">
+    <p class="pp-kicker">JustCreate</p>
+    <h1>Privacy Policy</h1>
+    <p class="pp-meta">For the personal Google Calendar &amp; Tasks integration · Effective 7 December 2026</p>
+
+    <p>
+      JustCreate is a personal, single-user project (a portfolio site plus a local automation agent).
+      This page describes what the optional Google Calendar and Google Tasks connection does with your
+      Google data. It is written to satisfy the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>.
+    </p>
+
+    <h2>1. Who runs this</h2>
+    <p>
+      The integration is operated by the owner of this domain as a private tool for their own Google Account.
+      It is not offered as a service to other users, and no third party can sign in to it.
+      Contact: <a href="/cdn-cgi/l/email-protection#1a637f687b766334697b7663787b637f6c5a7d777b737634797577"><span class="__cf_email__" data-cfemail="8ef7ebfcefe2f7a0fdefe2f7eceff7ebf8cee9e3efe7e2a0ede1e3">[email&#160;protected]</span></a>.
+    </p>
+
+    <h2>2. What Google data is accessed</h2>
+    <p>After you approve the consent screen, the tool requests exactly two scopes:</p>
+    <ul>
+      <li><strong>Calendar</strong> (<code>.../auth/calendar</code>) — to read, create, update and delete events on the calendars of the authorizing account.</li>
+      <li><strong>Tasks</strong> (<code>.../auth/tasks</code>) — to read, create, complete and delete tasks in the authorizing account's task lists.</li>
+    </ul>
+    <p>
+      Nothing else is requested: no Gmail, no Drive, no Contacts, no profile or usage analytics.
+    </p>
+
+    <h2>3. How the data is used</h2>
+    <p>
+      Calendar and Tasks data is used only to carry out actions you ask for in the local agent — for example
+      "add my exams to the University calendar" or "list what is due this week". Events and tasks are read
+      at the moment of the request to answer it; they are not mined, profiled, or used to train models.
+    </p>
+
+    <h2>4. Where the data is stored</h2>
+    <p>
+      The OAuth refresh token is stored <strong>locally, on the machine running the agent</strong>, in a
+      single owner-only file. There is no server, no database, and no cloud backup in between. Event and task
+      data is held in memory only for the duration of a request; it is not persisted locally.
+    </p>
+
+    <h2>5. Sharing</h2>
+    <div class="pp-note">
+      Google user data is not sold, rented, transferred or disclosed to any third party, advertising network,
+      or data broker. It is not used for advertising, profiling, or determining creditworthiness.
+      JustCreate's use of information received from Google APIs adheres to the Google API Services User Data
+      Policy, including the <strong>Limited Use</strong> requirements.
+    </div>
+
+    <h2>6. Retention and deletion</h2>
+    <ul>
+      <li>Access can be revoked at any time at
+        <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a> —
+        this takes effect immediately.</li>
+      <li>Deleting the local token file on the host machine removes the stored credential entirely.</li>
+      <li>Because no Google data is stored off-device, there is nothing further to delete once access is revoked.</li>
+    </ul>
+
+    <h2>7. Security</h2>
+    <p>
+      The token file is readable only by the account running the agent. Transport to Google always uses HTTPS.
+      No credentials are embedded in this website, and no Google data is sent to this website.
+    </p>
+
+    <h2>8. Children</h2>
+    <p>This tool is not directed at children and is not available to anyone other than its owner.</p>
+
+    <h2>9. Changes</h2>
+    <p>
+      If this policy changes, the effective date above is updated. Continued use of the integration after a
+      change means you accept the revised policy.
+    </p>
+
+    <p class="pp-foot">
+      JustCreate · <a href="https://just-create.tech/">just-create.tech</a> ·
+      Questions about this policy: <a href="/cdn-cgi/l/email-protection#70091502111c095e03111c09121109150630171d11191c5e131f1d"><span class="__cf_email__" data-cfemail="aad3cfd8cbc6d384d9cbc6d3c8cbd3cfdceacdc7cbc3c684c9c5c7">[email&#160;protected]</span></a>
+    </p>
+  </article>
+</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"ecb769e246f249c3946ced92492557da","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
