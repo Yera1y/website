@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>3D printing — JustCreate</title>
+  <link rel="preload" href="fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
-  <script>try{if(localStorage.getItem('menu')==='off')document.documentElement.classList.add('menu-off')}catch(e){}</script>
+  <script>try{if(localStorage.getItem('menu')==='off')document.documentElement.classList.add('menu-off');if(localStorage.getItem('menu-layout')==='top')document.documentElement.classList.add('menu-top')}catch(e){}</script>
 </head>
 <body>
 <div class="table">
   <nav class="menu" id="site-menu" aria-label="Site navigation">
     <div class="bookmarks">
-      <a href="index.html" style="--c:var(--green)" aria-label="Home page" data-tip-name="Page" data-tip-color="#4cd495" data-tip-val="Home"><span class="tab-full">Home</span></a>
-      <a href="project-01.html" style="--c:var(--brown)" aria-label="Project 01: WeedZap" data-tip-name="Page 01" data-tip-color="#dfa06c" data-tip-val="WeedZap"><span class="tab-full">PRJ-01</span></a>
-      <a href="project-02.html" class="active" style="--c:var(--purple)" aria-label="Project 02: 3D printing" aria-current="page" data-tip-name="Page 02" data-tip-color="#c894f0" data-tip-val="3D printing"><span class="tab-full">PRJ-02</span></a>
-      <a href="project-03.html" style="--c:var(--orange)" aria-label="Project 03: Homelabbing" data-tip-name="Page 03" data-tip-color="#f48d66" data-tip-val="Homelabbing"><span class="tab-full">PRJ-03</span></a>
-      <a href="index.html#contact" style="--c:var(--blue)" aria-label="Contact section" data-tip-name="Jump to" data-tip-color="#7eb8ed" data-tip-val="Contact"><span class="tab-full">Contact</span></a>
+      <a href="index.html" style="--c:var(--green)" aria-label="Home page" data-tip-name="Page" data-tip-val="Home"><span class="tab-full">Home</span></a>
+      <a href="project-01.html" style="--c:var(--brown)" aria-label="Project 01: WeedZap" data-tip-name="Page 01" data-tip-val="WeedZap"><span class="tab-full">PRJ-01</span></a>
+      <a href="project-02.html" class="active" style="--c:var(--purple)" aria-label="Project 02: 3D printing" aria-current="page" data-tip-name="Page 02" data-tip-val="3D printing"><span class="tab-full">PRJ-02</span></a>
+      <a href="project-03.html" style="--c:var(--orange)" aria-label="Project 03: Homelabbing" data-tip-name="Page 03" data-tip-val="Homelabbing"><span class="tab-full">PRJ-03</span></a>
+      <a href="index.html#contact" style="--c:var(--blue)" aria-label="Contact section" data-tip-name="Jump to" data-tip-val="Contact"><span class="tab-full">Contact</span></a>
     </div>
     <button class="sections-toggle" type="button" aria-expanded="false" aria-controls="paper-sections">
       <span>On this page</span><span aria-hidden="true">+</span>
@@ -48,8 +51,8 @@
     <main class="sheet" id="top">
 
       <div class="tools">
-        <button class="tool tool-menu" type="button" aria-label="Show or hide the menu" aria-pressed="true" aria-controls="site-menu" data-tip-name="Menu" data-tip-color="#e2a889" data-tip-text="" data-tip-val="show / hide"><img src="assets/index/tool-menu.svg" alt=""></button>
-        <span class="tool" aria-hidden="true"><img src="assets/index/tool-arrows.svg" alt=""></span>
+        <button class="tool tool-menu" type="button" aria-label="Show or hide the menu" aria-pressed="true" aria-controls="site-menu" data-tip-name="Menu" data-tip-text="" data-tip-val="show / hide"><img src="assets/index/tool-menu.svg" alt=""></button>
+        <button class="tool tool-arrows" type="button" aria-label="Move menu to top" aria-pressed="false" aria-controls="site-menu" data-tip-name="Menu layout" data-tip-val="move to top"><img src="assets/index/tool-arrows.svg" alt=""></button>
         <span class="tool" aria-hidden="true"><img src="assets/index/tool-com.svg" alt=""></span>
         <span class="tool" aria-hidden="true"><img src="assets/index/tool-weight.svg" alt=""></span>
       </div>

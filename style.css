@@ -1,7 +1,7 @@
 /* 1. Fonts & Design Tokens */
-@font-face { font-family: 'Jersey 10'; font-weight: 400; font-display: swap; src: url('fonts/jersey-10-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: swap; src: url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Jersey 10'; font-weight: 400; font-display: block; src: url('fonts/jersey-10-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: block; src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: block; src: url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
 
 :root {
   --table: #102f52;
@@ -64,7 +64,7 @@ button:focus-visible {
 /* 3. Table Grid, Sidebar Menu & Page Tabs */
 .table {
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 32px;
   max-width: 1320px;
   margin: 0 auto;
@@ -282,7 +282,56 @@ button:focus-visible {
     visibility: hidden;
     pointer-events: none;
   }
-  html.menu-off .table { grid-template-columns: 0 minmax(0, 1fr); gap: 0; }
+  html.menu-off .table {
+    grid-template-columns: 0 minmax(0, 1fr);
+    gap: 0;
+    padding-left: 24px;
+  }
+
+  html.menu-top .table {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 24px 48px;
+  }
+  html.menu-top .menu { position: relative; top: auto; width: 100%; padding-left: 0; }
+  html.menu-top .bookmarks {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  html.menu-top .bookmarks a {
+    --tab-clip: polygon(3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px), 0 3px, 3px 3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    min-height: 40px;
+    padding: 8px 14px 6px;
+    font: 20px/1 var(--pixel);
+    text-shadow: 1px 1px 0 rgba(0,0,0,.45);
+  }
+  html.menu-top .bookmarks a::before { inset: 2px; }
+  html.menu-top .bookmarks a:hover { transform: translateY(-2px); }
+  html.menu-top .bookmarks a.active {
+    width: auto;
+    transform: translateY(2px);
+    animation: none;
+    background: #f7f2df;
+  }
+  html.menu-top .bookmarks .tab-full { position: relative; z-index: 1; display: inline; }
+  html.menu-top .sections-toggle { display: flex; }
+  html.menu-top .paper-wrap { display: none; margin-top: 10px; --step-x: 4px; --step-y: 4px; }
+  html.menu-top.sections-open .paper-wrap { display: block; }
+  html.menu-top .paper { min-height: 0; padding: 16px 16px 20px; }
+  html.menu-top .paper li a { padding: 10px 8px 8px; }
+  html.menu-top .paper li.blank,
+  html.menu-top .paper .note-hand,
+  html.menu-top .paper .doodle { display: none; }
+  html.menu-top.menu-off .menu { display: none; }
+  html.menu-top.menu-off .table { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* 4. Blueprint Sheet & Corner Tools */
@@ -359,6 +408,7 @@ button.tool:hover img { filter: brightness(.82); }
 button.tool:active { transform: translateY(2px); }
 .tool-menu[aria-pressed="false"] { color: #c9c2ac; }
 .tool-menu[aria-pressed="false"] img { opacity: .55; }
+.tool-arrows[aria-pressed="true"] { color: #4a795f; }
 
 .compass {
   position: absolute;
@@ -545,19 +595,11 @@ section > p,
 .grid > * { min-width: 0; }
 .tags span {
   display: inline-block;
-  margin: 0 8px 8px 0;
-  padding: 5px 10px 4px;
-  color: var(--tag-c, #4cd495);
-  background: #362a20;
-  border: 2px solid #685441;
-  outline: 2px solid #221a14;
+  margin: 0 6px 6px 0;
+  padding: 3px 8px 2px;
+  border: var(--border);
   font: 18px/1.2 var(--pixel);
-  text-shadow: 2px 2px 0 rgba(0,0,0,.55);
 }
-.tags span:nth-child(4n+2) { --tag-c: #e2a889; }
-.tags span:nth-child(4n+3) { --tag-c: #7eb8ed; }
-.tags span:nth-child(4n+4) { --tag-c: #c894f0; }
-.project .tags span { color: color-mix(in srgb, var(--ac) 52%, #fff3e4); }
 .tags { margin: 18px 0 26px; }
 
 .thumb, .repo-icon {
@@ -870,14 +912,13 @@ section > .figure { margin: 22px 0 28px; }
   padding: 8px 11px 6px;
   font: 21px/1.2 var(--pixel);
   color: #fff;
-  background: #362a20;
-  border: 2px solid #685441;
-  outline: 2px solid #221a14;
-  text-shadow: 2px 2px 0 rgba(0,0,0,.55);
+  background: #17121c;
+  border: 2px solid #5a4a3c;
+  outline: 2px solid #17121c;
   pointer-events: none;
 }
 .tip.on { display: block; }
-.tip .t { color: #d9b098; }
+.tip .t { color: #d8c9a6; }
 
 /* 8. Responsive (Tablet & Phone) */
 @media (max-width: 960px) {

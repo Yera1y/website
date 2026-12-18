@@ -37,6 +37,7 @@
 
   var root = document.documentElement;
   var btn = document.querySelector('.tool-menu');
+  var layoutBtn = document.querySelector('.tool-arrows');
   var secBtn = document.querySelector('.sections-toggle');
   var mobileMq = window.matchMedia ? window.matchMedia('(max-width: 960px)') : null;
 
@@ -60,8 +61,20 @@
     }
   }
 
+  function setMenuTop(on) {
+    root.classList.toggle('menu-top', on);
+    if (on && root.classList.contains('menu-off')) setMenu(true, true);
+    try { localStorage.setItem('menu-layout', on ? 'top' : 'side'); } catch (e) {}
+    if (layoutBtn) {
+      layoutBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      layoutBtn.setAttribute('aria-label', on ? 'Move menu to sidebar' : 'Move menu to top');
+      layoutBtn.setAttribute('data-tip-val', on ? 'move to sidebar' : 'move to top');
+    }
+  }
+
   setMenu(!root.classList.contains('menu-off'), false);
   setSections(false);
+  setMenuTop(root.classList.contains('menu-top'));
 
   if (btn) {
     btn.addEventListener('click', function () {
@@ -69,6 +82,13 @@
         setSections(!root.classList.contains('sections-open'));
       } else {
         setMenu(root.classList.contains('menu-off'), true);
+      }
+    });
+  }
+  if (layoutBtn) {
+    layoutBtn.addEventListener('click', function () {
+      if (!mobileMq || !mobileMq.matches) {
+        setMenuTop(!root.classList.contains('menu-top'));
       }
     });
   }
